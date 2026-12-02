@@ -3,6 +3,15 @@ from user_auth.models import SupervisorClass
 from .models import Entry, TeacherComment, Prompt, PromptResponse, HLPAssignment
 from django.contrib.auth.models import User
 
+
+def resolve_prompt_text(value):
+    if isinstance(value, int) or (isinstance(value, str) and value.isdecimal()):
+        prompt = Prompt.objects.filter(pk=int(value)).first()
+        if prompt:
+            return prompt.prompt
+    return value
+
+
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
@@ -24,6 +33,11 @@ class PromptResponseSerializer(serializers.ModelSerializer):
     def get_teacher_comments(self, obj):
         comments = obj.teacher_comments.all()
         return TeacherCommentSerializer(comments, many=True).data
+
+    def to_representation(self, instance):
+        representation = super().to_representation(instance)
+        representation['prompt'] = resolve_prompt_text(representation['prompt'])
+        return representation
 
 class TeacherCommentSerializer(serializers.ModelSerializer):
     supervisor_name = serializers.SerializerMethodField()
@@ -77,6 +91,8 @@ class EntrySerializer(serializers.ModelSerializer):
                     pr_instance = PromptResponse.objects.filter(id=response_id).first()
                     if pr_instance:
                         for attr, val in response_data.items():
+                            if attr == 'prompt':
+                                val = resolve_prompt_text(val)
                             setattr(pr_instance, attr, val)
                         pr_instance.save()
                         updated_responses.append(pr_instance)

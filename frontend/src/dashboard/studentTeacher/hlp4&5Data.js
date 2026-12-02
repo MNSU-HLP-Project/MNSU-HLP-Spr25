@@ -4,8 +4,9 @@ const hlp4A5Data = {
     {
       name: "Introduction",
       label: "Video",
-      type: "video",
-      videoSrc: "/HLP 4&5 materials/Introduction-to-Culturally-Responsive-Assessments_HLP-4&5.mp4",
+      type: "youtube",
+      youtubeEmbedUrl: "https://www.youtube.com/embed/9IC_z2rRey4",
+      youtubeTitle: "Introduction to Culturally Responsive Assessments",
     },
     {
       name: "Pre-assessment",
@@ -99,8 +100,9 @@ Voulgarides, C. K. (2018). Does compliance matter in special education?: IDEA an
       tabs: [
         {
           label: "Video",
-          type: "video",
-          videoSrc: "/HLP 4&5 materials/4.1-Hlp-4-and-5-Culturally-Responsive-Assessments.mp4",
+          type: "youtube",
+          youtubeEmbedUrl: "https://www.youtube.com/embed/wbRjA1_87iI",
+          youtubeTitle: "Culturally Responsive Assessments"
         },
         {
           label: "Script",
@@ -176,7 +178,7 @@ This work is ongoing. There is no finish line. As educators, we continually lear
           label: "Guest Speaker",
           type: "youtube",
           youtubeEmbedUrl: "https://www.youtube.com/embed/ZgBJExyO6Ac",
-          youtubeTitle: "Minority Representation in Special Education — Dr. Federico Waitoller",
+          youtubeTitle: "Minority Representation in Special Education — Dr. Federico Waitoller",        
         },
       ],
     },

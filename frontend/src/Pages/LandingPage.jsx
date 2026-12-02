@@ -119,7 +119,7 @@ function LandingPage() {
 
 
       {/* Hero Section */}
-      <section className="w-full pt-20 pb-10 sm:pt-32 sm:pb-12 px-4 text-center bg-gradient-to-r from-red-500 via-blue-500 to-purple-500 text-white relative overflow-hidden">
+      <section className="w-full pt-20 pb-24 sm:pt-32 sm:pb-28 px-4 text-center bg-gradient-to-r from-red-500 via-blue-500 to-purple-500 text-white relative overflow-hidden">
 
         <div className="container mx-auto max-w-4xl relative">
           <div className="absolute inset-0 bg-white bg-opacity-10 blur-3xl rounded-full transform -translate-y-1/4 scale-150 z-0"></div>

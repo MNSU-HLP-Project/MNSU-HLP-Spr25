@@ -6,6 +6,9 @@ from django.contrib.auth.models import User
 from rest_framework.permissions import BasePermission
 
 class CustomJWTAuthentication(BaseAuthentication):
+    def authenticate_header(self, request):
+        return 'Bearer'
+
     def authenticate(self, request):
         auth_header = request.headers.get('Authorization')
         path = request.path.lower()

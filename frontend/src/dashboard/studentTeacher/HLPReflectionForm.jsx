@@ -250,6 +250,9 @@ const HLPReflectionForm = () => {
           }
           setSuccess(true);
           setSubmitted(true);
+          setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }, 1000);
 
           // Ensure role is still set to Student Teacher
           const role = localStorage.getItem("role");

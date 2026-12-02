@@ -20,6 +20,7 @@ const ClassGenerator = ({ onClassCreated }) => {
   const [successMessage, setSuccessMessage] = useState("");
   const [creating, setCreating] = useState(false);
   const [confirmId, setConfirmId] = useState(null); // id of class pending delete
+  const [confirmStep, setConfirmStep] = useState(1);
   const navigate = useNavigate();
 
   const fetchClasses = async () => {
@@ -92,15 +93,20 @@ const ClassGenerator = ({ onClassCreated }) => {
     <div className="flex flex-col min-h-[100dvh] bg-gradient-to-b from-blue-50 to-blue-100">
       <ConfirmDialog
         open={confirmId !== null}
-        title="Delete this class?"
+        title={confirmStep === 1 ? "Delete this class?" : "Final confirmation"}
         message={
           confirmingClass
-            ? `"${confirmingClass.name}" and all its data will be permanently deleted. This cannot be undone.`
+            ? confirmStep === 1
+              ? `"${confirmingClass.name}" and all its data will be permanently deleted. Continue to the final confirmation?`
+              : `Confirm again to permanently delete "${confirmingClass.name}" and all its data. This cannot be undone.`
             : ""
         }
-        confirmLabel="Delete Class"
-        onConfirm={handleDelete}
-        onCancel={() => setConfirmId(null)}
+        confirmLabel={confirmStep === 1 ? "Continue" : "Delete Permanently"}
+        onConfirm={confirmStep === 1 ? () => setConfirmStep(2) : handleDelete}
+        onCancel={() => {
+          setConfirmId(null);
+          setConfirmStep(1);
+        }}
       />
 
       {/* Page Header */}
@@ -172,7 +178,11 @@ const ClassGenerator = ({ onClassCreated }) => {
                           <FaEdit className="text-xs" /> Edit
                         </button>
                         <button
-                          onClick={(e) => { e.stopPropagation(); setConfirmId(cls.id); }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setConfirmStep(1);
+                            setConfirmId(cls.id);
+                          }}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 text-sm font-medium transition"
                         >
                           <FaTrash className="text-xs" /> Delete

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import API from "../../utils/axios";
 
 import Sidebar from "./Sidebar";
@@ -12,6 +12,7 @@ import { RUBRIC_CRITERIA, RUBRIC_SCORE_LABELS, RUBRIC_MAX_SCORE, computeRubricTo
 const ReviewEntryDetails = () => {
   const { entryId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [entry, setEntry] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -74,7 +75,7 @@ const ReviewEntryDetails = () => {
 
       // Then update the status
       try {
-        const response = await API.patch(`/entries/entry/${entryId}/`, {
+        await API.patch(`/entries/entries/${entryId}/status/`, {
           status: newStatus
         });
 
@@ -83,7 +84,9 @@ const ReviewEntryDetails = () => {
         setEntry(updatedEntryResponse.data);
 
         setSuccess(true);
-        setTimeout(() => setSuccess(false), 3000);
+        setTimeout(() => {
+          navigate(location.state?.returnTo || -1);
+        }, 2000);
       } catch (statusErr) {
         console.error("Failed to update entry status:", statusErr);
         alert("Failed to update entry status. Please try again.");

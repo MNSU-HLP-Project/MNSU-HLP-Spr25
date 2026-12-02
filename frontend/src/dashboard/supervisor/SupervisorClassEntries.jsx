@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import API from "../../utils/axios";
 
 import { FaArrowLeft, FaHome, FaUser, FaCalendarAlt, FaEye } from "react-icons/fa";
@@ -11,18 +11,20 @@ import ClassCharts from "./ClassCharts";
 const SupervisorClassEntries = () => {
   const { classId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [entries, setEntries] = useState([]);
   const [filteredEntries, setFilteredEntries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [className, setClassName] = useState("");
 
-  const [filters, setFilters] = useState({
-    hlp: "",
-    week: "",
-    status: "pending",
-    student: ""
-  });
+  const [filters, setFilters] = useState(() => ({
+    hlp: searchParams.get("hlp") ?? "",
+    week: searchParams.get("week") ?? "",
+    status: searchParams.has("status") ? searchParams.get("status") : "pending",
+    student: searchParams.get("student") ?? ""
+  }));
 
   useEffect(() => {
     const fetchData = async () => {
@@ -66,7 +68,9 @@ const SupervisorClassEntries = () => {
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
-    setFilters((prev) => ({ ...prev, [name]: value }));
+    const nextFilters = { ...filters, [name]: value };
+    setFilters(nextFilters);
+    setSearchParams(nextFilters, { replace: true });
   };
 
   const getStatusStyle = (status) => {
@@ -210,7 +214,9 @@ const SupervisorClassEntries = () => {
 
                 <div className="flex justify-end gap-2 mt-3">
                   <button
-                    onClick={() => navigate(`/review/entry/${entry.id}`)}
+                    onClick={() => navigate(`/review/entry/${entry.id}`, {
+                      state: { returnTo: `${location.pathname}${location.search}` }
+                    })}
                     className="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 flex items-center gap-2"
                   >
                     <FaEye /> Review Details

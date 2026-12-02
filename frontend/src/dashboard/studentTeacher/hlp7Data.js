@@ -6,8 +6,9 @@ const hlp7Data = {
       tabs: [
         {
           label: "Video",
-          type: "video",
-          videoSrc: "/HLP 7 materials/Introduction To Hlp 7 Module.mp4",
+          type: "youtube",
+          youtubeEmbedUrl: "https://www.youtube.com/embed/ZwlHxWd7JJM",
+          youtubeTitle: "Introduction to HLP 7 Module",
         },
         {
           label: "Script",
@@ -52,7 +53,7 @@ Establish a Consistent, Organized, and Respectful Learning Environment
 Establishing a consistent, organized, and responsive learning environment creates the conditions students need to participate, learn, and experience success. Educators establish clear, positively stated, culturally inclusive expectations, routines, and procedures; explicitly teach and practice them; and provide consistent support and feedback across learning environments. When educators intentionally design environments that are predictable, respectful, accessible, and responsive to student strengths and needs, they can increase student engagement, support academic and behavioral success, and reduce the likelihood of challenging behavior.
 ### Essential Question
 How can educators intentionally design learning environments in which every student knows what to expect, feels respected and supported, and has the conditions needed to learn and participate successfully?
-## Section 1: What Is This HLP?
+# Section 1: What Is This HLP?
 ## Definition
 ### HLP 7: Establish a consistent, organized, and respectful learning environment.
 To build and foster positive relationships with students, educators establish age-appropriate and culturally aware expectations, routines, and procedures that are positively stated and explicitly taught and practiced throughout the school year. When students demonstrate mastery and follow established rules and routines, educators provide age-appropriate, positive, specific feedback in meaningful and caring ways.
@@ -68,7 +69,7 @@ All students benefit when classrooms are predictable, organized, and supportive.
 An inclusive learning environment provides meaningful opportunities to participate in classroom activities, experience a sense of belonging, and access instruction in meaningful ways. HLP 7 supports inclusion by establishing expectations and routines for everyone while recognizing that students may need different supports to successfully meet those expectations. A responsive environment values students' cultural, linguistic, contextual, and individual differences rather than expecting every learner to respond to the environment in exactly the same way.
 ### Impact on Academic, Behavioral, and Social Outcomes
 HLP 7 creates the conditions for implementing other instructional and behavioral practices effectively.
-A clear, consistent, and positive learning environment can:
+### A clear, consistent, and positive learning environment can:
 - Increase student engagement
 - Increase opportunities for effective instruction
 - Reduce the likelihood of challenging behavior
@@ -97,14 +98,14 @@ HLP 7 is especially important because it intersects with numerous other HLPs. Th
 
 The HLP framework places HLP 7 and HLP 16 together as the two pillar practices within Domain Three: Instruction in Behavior and Academics, while HLPs 8/22, 9, 13, 14, 15, 17, 18, 19, and 21 are embedded practices within the same domain. A particularly important connection is HLP 7 + HLP 16. HLP 7 establishes the environment. HLP 16 provides the instructional approach for teaching within that environment. That sequence captures an important idea in the HLP framework: The practices are interconnected with “intertwined functionality” (Owiny & Cornelius, 2023), not isolated checkboxes.
 ![HLP 7 Image 1](/HLP 7 materials/Image 1.PNG)
-## Section 2: Key Components of the HLP
+# Section 2: Key Components of the HLP
 ### Component 1: Establish Clear, Positive, and Culturally Responsive Expectations
 Effective educators establish a small number of positively stated, observable, measurable, and understandable expectations for student behavior. Expectations should be age-appropriate, relevant to the setting, and responsive to the cultures, values, beliefs, and experiences of students and families. Establish approximately three to five positively stated expectations and define the specific behaviors associated with those expectations. Rather than assuming students know what an expectation means, educators define what the expectation looks and sounds like in specific classroom contexts.
 ### Example:
 Be respectful. When someone is speaking, face the speaker, listen without interrupting, and respond using appropriate language.
 ### Component 2: Explicitly Teach, Practice, and Reteach Expectations and Routines
 Expectations, rules, procedures, and routines must be taught, not simply posted or announced. Educators explicitly teach students what to do, model the expected behavior, provide examples and nonexamples, allow students to practice, and provide feedback. Revisit and reteach expectations and routines throughout the year, especially when students are struggling, just before or after a long weekend or break, or when classroom circumstances change, such as having a new student arrive.
-This includes routines such as:
+### This includes routines such as:
 - Entering and exiting the classroom
 - Transitioning between activities
 - Obtaining materials
@@ -159,7 +160,7 @@ A responsive environment asks, “What can I change about the environment, instr
 ### HLP 7 is proactive, not reactive.
 Effective learning environments don't happen by accident. Educators intentionally design, teach, monitor, and adjust the environment so students have the support they need to participate and succeed.
 ![HLP 7 Image 2](/HLP 7 materials/Image 2.PNG)
-## Section 3: Evidence Base
+# Section 3: Evidence Base
 ### What Research Tells Us
 Research consistently supports proactive, positive, and well-organized classroom practices that create environments that promote student engagement and reduce problem behavior. HLP 7 brings these practices together by emphasizing clear expectations, explicitly taught routines and procedures, organized learning environments, positive and specific feedback, and respectful relationships. HLP 7 is a foundational practice that creates conditions for academic, behavioral, and social success and supports the implementation of other HLPs (Aceves & Kennedy, 2024). HLP 7 is relevant across grade levels, instructional settings, and student populations. The same underlying principles can be adapted for whole-group instruction, small-group instruction, specialized settings, inclusive classrooms, and individual students. The critical consideration is how the environment and supports are adapted to students' developmental, cultural, linguistic, academic, behavioral, and individual needs.
 Rawlings Lester, Bolton Allanson, and Notar (2017) note that strong procedures and routines prevent behavioral problems; thus, they help to increase academic instructional time. Procedures and routines are effective when expectations are clear to students and explicitly taught. These expectations, enforced consistently, create predictable learning environments to not only prevent disruptions to instruction, but also increase student engagement (HLP 18; Kern & Clemens, 2007).  For students with disabilities or those who have experienced trauma, establishing predictable, proactive classroom practices supports their sense of safety and belonging (Farnan & Owiny, 2027). Establishing classroom practices with accessible expectations, explicit teaching of routines and social-behavioral skills, positive acknowledgments, prompts and precorrections, active engagement, and data-based adjustments creates consistent, organized, and respectful learning environments (IRIS Center, 2023); however, a key factor in implementing HLP 7 with a high rate of success is to establish strong student-teacher relationships (Farnan & Owiny, 2027).
@@ -172,7 +173,7 @@ The saying ‘students don’t care what you know until they know you care’ is
 ### Evidence-to-Practice Connection
 Effective learning environments are proactive, explicit, positive, organized, and respectful. The goal isn't perfect compliance. The goal is creating conditions that increase every student's opportunity to participate, learn, and succeed.
 ![HLP 7 Image 3](/HLP 7 materials/Image 3.PNG)
-## Section 4: Resources for Further Learning
+# Section 4: Resources for Further Learning
 ### Recommended Readings
 Center on PBIS (2026). Classroom PBIS. [https://www.pbis.org/classroom-pbis](https://www.pbis.org/classroom-pbis)
 

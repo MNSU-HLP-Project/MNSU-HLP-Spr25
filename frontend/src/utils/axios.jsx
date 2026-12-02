@@ -56,8 +56,9 @@ API.interceptors.response.use(
     // Always show error toast
     toast.error(`Error: ${errorMsg}`);
 
-    // Redirect only on protected 401/403
-    if (!isPublic && (status === 401 || status === 403)) {
+    // A 403 means the user is authenticated but lacks permission; only clear
+    // the session and redirect when authentication itself has failed.
+    if (!isPublic && status === 401) {
       setTimeout(() => {
         localStorage.removeItem("jwtToken");
         window.location.href = "/";

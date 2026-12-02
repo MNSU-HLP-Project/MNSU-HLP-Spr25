@@ -403,7 +403,10 @@ def add_teacher_comment(request, entry_id):
             supervisor_id = user.supervisor.id
             # Check if this supervisor can comment on this entry
             student_users = [st.user for st in user.supervisor.student_teachers.all()]
-            student_check_passed = entry.user in student_users
+            owns_entry_class = (
+                entry.sup_class_id is not None and entry.sup_class.user_id == user.id
+            )
+            student_check_passed = entry.user in student_users or owns_entry_class
 
             if not student_check_passed:
                 return Response({'error': 'You cannot comment on entries from students not assigned to you.'},
@@ -477,7 +480,10 @@ def update_entry_status(request, entry_id):
             # Normal flow for supervisors
             # Check if this supervisor can update this entry
             student_users = [st.user for st in user.supervisor.student_teachers.all()]
-            student_check_passed = entry.user in student_users
+            owns_entry_class = (
+                entry.sup_class_id is not None and entry.sup_class.user_id == user.id
+            )
+            student_check_passed = entry.user in student_users or owns_entry_class
 
             if not student_check_passed:
                 return Response({'error': 'You cannot update entries from students not assigned to you.'},

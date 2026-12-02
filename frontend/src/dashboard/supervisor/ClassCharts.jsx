@@ -204,15 +204,18 @@ const ClassCharts = ({ entries }) => {
               {pieData.length === 0 ? (
                 <p className="text-sm text-gray-400">No data available.</p>
               ) : (
-                <ResponsiveContainer width="100%" height={260}>
-                  <PieChart>
-                    <Pie data={pieData} cx="50%" cy="50%" outerRadius={100} dataKey="value" labelLine={false} label={<CustomPieLabel />}>
+                <ResponsiveContainer width="100%" height={340}>
+                  <PieChart margin={{ top: 16, right: 8, bottom: 8, left: 8 }}>
+                    <Pie data={pieData} cx="50%" cy="45%" outerRadius={90} dataKey="value" labelLine={false} label={<CustomPieLabel />}>
                       {pieData.map((entry) => (
                         <Cell key={entry.hlp} fill={getGroupColor(entry.hlp)} />
                       ))}
                     </Pie>
                     <PieTooltip formatter={(value, name) => [`${value} reflection${value !== 1 ? "s" : ""}`, name]} />
-                    <Legend formatter={(value, entry) => { const hlp = HLP_LookFors[entry.payload.hlp]; return `${value}${hlp ? `: ${hlp.title.substring(0, 30)}…` : ""}`; }} />
+                    <Legend
+                      wrapperStyle={{ paddingTop: 14, lineHeight: "1.5" }}
+                      formatter={(value, entry) => { const hlp = HLP_LookFors[entry.payload.hlp]; return `${value}${hlp ? `: ${hlp.title.substring(0, 30)}…` : ""}`; }}
+                    />
                   </PieChart>
                 </ResponsiveContainer>
               )}
@@ -299,14 +302,17 @@ const ClassCharts = ({ entries }) => {
               <div className="flex-1" onClick={(e) => e.stopPropagation()}>
                 {fullscreenChart === "pie" ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie data={pieData} cx="50%" cy="50%" outerRadius="40%" dataKey="value" labelLine={false} label={<CustomPieLabel />}>
+                    <PieChart margin={{ top: 20, right: 12, bottom: 12, left: 12 }}>
+                      <Pie data={pieData} cx="50%" cy="45%" outerRadius="35%" dataKey="value" labelLine={false} label={<CustomPieLabel />}>
                         {pieData.map((entry) => (
                           <Cell key={entry.hlp} fill={getGroupColor(entry.hlp)} />
                         ))}
                       </Pie>
                       <PieTooltip formatter={(value, name) => [`${value} reflection${value !== 1 ? "s" : ""}`, name]} />
-                      <Legend formatter={(value, entry) => { const hlp = HLP_LookFors[entry.payload.hlp]; return `${value}${hlp ? `: ${hlp.title.substring(0, 50)}…` : ""}`; }} />
+                      <Legend
+                        wrapperStyle={{ paddingTop: 16, lineHeight: "1.5" }}
+                        formatter={(value, entry) => { const hlp = HLP_LookFors[entry.payload.hlp]; return `${value}${hlp ? `: ${hlp.title.substring(0, 50)}…` : ""}`; }}
+                      />
                     </PieChart>
                   </ResponsiveContainer>
                 ) : !selectedStudentId ? (
