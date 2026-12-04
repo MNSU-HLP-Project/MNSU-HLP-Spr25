@@ -196,8 +196,9 @@ The research behind the HLPs suggests that improving student outcomes is not dep
       tabs: [
         {
           label: "Video",
-          type: "video",
-          videoSrc: "/HLP Overview materials/overview-video.mp4",
+          type: "youtube",
+          youtubeEmbedUrl: "https://www.youtube.com/embed/j4RomINtU54",
+          youtubeTitle: "Overview of High Leverage Practices HLPs Framework",
         },
         {
           label: "Script",

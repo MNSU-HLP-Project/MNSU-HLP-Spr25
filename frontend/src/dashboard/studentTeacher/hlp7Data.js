@@ -232,8 +232,9 @@ Wubbels, T., den Brok, P., Claessens, L., Mainhard, T., & van Tartwijk, J. (2026
       tabs: [
         {
           label: "Video",
-          type: "video",
-          videoSrc: "/HLP 7 materials/4.1 Hlp 7 Module Video.mp4",
+          type: "youtube",
+          youtubeEmbedUrl: "https://www.youtube.com/embed/Jv37QOaDHeY",
+          youtubeTitle: "HLP 7 Module Video"
         },
         {
           label: "Script",

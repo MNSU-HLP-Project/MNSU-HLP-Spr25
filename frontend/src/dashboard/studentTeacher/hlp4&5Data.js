@@ -171,8 +171,9 @@ This work is ongoing. There is no finish line. As educators, we continually lear
       tabs: [
         {
           label: "Video",
-          type: "video",
-          videoSrc: "/HLP 4&5 materials/hlp4&5-hlp-in-action.mp4",
+          type: "youtube",
+          youtubeEmbedUrl: "https://www.youtube.com/embed/RQPTd0mOQUI",
+          youtubeTitle: "HLP 4 & 5 in Action: Culturally Responsive Leadership",
         },
         {
           label: "Guest Speaker",
